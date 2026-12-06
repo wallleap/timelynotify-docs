@@ -317,7 +317,7 @@ curl "http://127.0.0.1:18080/<your key>?delete=1&id=12345"
 
 推送鸿蒙设备与 iOS 使用完全相同的 API。
 
-> **Harmony `level` 映射**：`active` 或省略时发送普通华为 V3 通知；`passive` 仅保存到服务端历史，不调用华为 V3，客户端下次同步后才能看到（不会即时提醒）；`timeSensitive` 和 `critical` 暂按 `active` 发送，不具备时效性/重要警告特权。V3 的 `clickAction` 统一使用 `actionType=0` 打开应用，并在 `data` 中传 `tn_action`、历史数据库实例 ID 和消息 ID；App 根据 `action` 决定是否打开详情。加密通知只额外明传定位信息及用户显式提供的 `url`，不明传正文、密文或 Key。
+> **Harmony `level` 映射**：`active` 或省略时发送普通华为 V3 通知；`passive` 仅保存到服务端历史，不调用华为 V3，客户端下次同步后才能看到（不会即时提醒）；`timeSensitive` 和 `critical` 暂按 `active` 发送，不具备时效性/重要警告特权。V3 的 `clickAction` 统一使用 `actionType=0` 打开应用，并在 `data` 中传 `tn_action`、历史数据库实例 ID 和消息 ID；App 根据 `action` 决定是否打开详情。为让点击详情即时渲染，`data` 还会携带内容快照：明文通知附标题/正文（markdown 优先），加密通知附 `ciphertext`/`iv`（密文本身不可读，Key 只在设备本地，不明传正文或 Key）；华为下行消息体（不含 token）上限 4096 字节，快照超出预算时被截断或整体省略，客户端退化为本地查库/同步后展示。加密通知额外明传定位信息及用户显式提供的 `url`。
 >
 > 华为 V3 场景化消息：`category` 默认 `SUBSCRIPTION`（需在 AGC 申请「通知消息自分类权益」并通过审核，否则降级 `MARKETING` 受每设备每日 2/5 条频控且自定义铃声失效）；`foregroundShow` 默认 `true`；`pushOptions.ttl` 默认 86400。
 
