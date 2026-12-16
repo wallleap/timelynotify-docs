@@ -665,7 +665,7 @@ MCP 客户端会自动执行生命周期。手工调试时不能直接发送 `to
 | level           | enum      | 否                               | `critical`/`active`/`timeSensitive`/`passive`；鸿蒙 `passive` 只写历史供客户端同步 |
 | volume          | integer   | 否                               | critical 通知音量，0-10，默认 5                     |
 | badge           | integer   | 否                               | App 图标角标数                                     |
-| call            | string    | 否                               | `1` 时铃声持续 30 秒                                |
+| call            | string    | 否                               | `1` 时铃声持续 30 秒；鸿蒙映射为 `soundDuration=30`（需配合 `sound`，显式正数 `soundDuration` 优先） |
 | sound           | string    | 否                               | 铃声名（iOS 自动补 `.caf`，鸿蒙自动补 `.mp3`）               |
 | soundDuration   | integer   | 否                               | 鸿蒙通知铃声时长（秒），1-60，需配合 `sound` 使用               |
 | icon            | string    | 否                               | 图标 URL                                        |
